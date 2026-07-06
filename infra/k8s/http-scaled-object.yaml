@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: magical-kepler-29644b22f9-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-a66f88-coll-fa0b111e764747dca310e1e375160b82/ # e.g. /infallible-naveen-... magical-kepler-29644b22f9/
+  scaleTargetRef:
+    name: magical-kepler-29644b22f9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: magical-kepler-29644b22f9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
